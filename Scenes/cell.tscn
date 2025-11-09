@@ -1,0 +1,51 @@
+[gd_scene load_steps=5 format=3 uid="uid://dpgrwqgti812h"]
+
+[ext_resource type="Script" uid="uid://dx01tm4d5t2iv" path="res://Scenes/cell.gd" id="1_46vto"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2napl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_222qk"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbknj"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+
+[node name="Cell" type="Button"]
+custom_minimum_size = Vector2(64, 64)
+offset_right = 8.0
+offset_bottom = 8.0
+mouse_default_cursor_shape = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxEmpty_2napl")
+flat = true
+script = ExtResource("1_46vto")
+
+[node name="Background" type="Panel" parent="."]
+modulate = Color(1, 1, 1, 0)
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_222qk")
+
+[node name="Border" type="Panel" parent="."]
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_tbknj")
+
+[connection signal="pressed" from="." to="." method="draw_cell"]
